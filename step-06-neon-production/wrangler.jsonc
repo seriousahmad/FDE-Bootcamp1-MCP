@@ -1,0 +1,39 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-06",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-04",
+  // node-postgres (pg) uses node:net/node:tls sockets; the compat flag exposes
+  // them to the Worker so pg can reach Neon (and, in step 6, Hyperdrive).
+  "compatibility_flags": ["nodejs_compat"],
+  // Replace this placeholder with the id printed by:
+  //   npx wrangler kv namespace create NOTES
+  // Local dev and Vitest use a simulated KV namespace, so the placeholder is fine there.
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-06.448631.workers.dev"
+  },
+  "kv_namespaces": [
+    { "binding": "NOTES", "id": "89f1e67cef214aca91395fd9c734e992" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "notes-auth",
+      "database_id": "9adc498f-df94-414f-8641-b8b9799e44ab"
+    }
+  ],
+  // Vitest and `wrangler dev` read this file. The deployed Worker is configured
+  // by cloudflare.config.ts, which declares the same HYPERDRIVE binding with the
+  // id of the caching-disabled Hyperdrive config in front of the Neon branch.
+  // Hyperdrive pools connections near the database; the Worker connects as the
+  // least-privilege `app_connector` role (no BYPASSRLS), so row-level security
+  // is enforced. Locally `wrangler dev` / Vitest use the direct connection
+  // string in .dev.vars instead (see src/db.ts). Keep this id in sync with
+  // cloudflare.config.ts.
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "ea7676aee07440398f77f1d5f0c17b0c"
+    }
+  ]
+}
