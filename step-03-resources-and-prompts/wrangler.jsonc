@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-03",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-04",
+  // Replace this placeholder with the id printed by:
+  //   npx wrangler kv namespace create NOTES
+  // Local dev and Vitest use a simulated KV namespace, so the placeholder is fine there.
+  "kv_namespaces": [
+    { "binding": "NOTES", "id": "89f1e67cef214aca91395fd9c734e992" }
+  ]
+}
